@@ -5,7 +5,7 @@ import axios from "axios";
 // Locally, an empty baseURL keeps using the Vite /api proxy.
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || ""
-});
+}); 
 import {
   Search, Plus, MapPin, CalendarDays, PackageSearch, ShieldCheck,
   Sparkles, ArrowUpRight, Trash2, X, LoaderCircle, Inbox, CheckCircle2,
