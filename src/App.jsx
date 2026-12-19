@@ -6,7 +6,9 @@ import {
   AlertCircle, GraduationCap, ChevronDown
 } from "lucide-react";
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+// Set VITE_API_URL in Render to your separately deployed Express backend URL.
+// Leave it empty for local development, where Vite proxies /api to localhost:5000.
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 const emptyForm = { itemName: "", description: "", location: "", date: new Date().toISOString().slice(0, 10), type: "LOST" };
 
