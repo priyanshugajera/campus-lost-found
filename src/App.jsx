@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
+
+// In production VITE_API_URL is set to the separate Render backend URL.
+// Locally, an empty baseURL keeps using the Vite /api proxy.
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || "" });
 import {
   Search, Plus, MapPin, CalendarDays, PackageSearch, ShieldCheck,
   Sparkles, ArrowUpRight, Trash2, X, LoaderCircle, Inbox, CheckCircle2,
   AlertCircle, GraduationCap, ChevronDown
 } from "lucide-react";
-
-// Set VITE_API_URL in Render to your separately deployed Express backend URL.
-// Leave it empty for local development, where Vite proxies /api to localhost:5000.
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 const emptyForm = { itemName: "", description: "", location: "", date: new Date().toISOString().slice(0, 10), type: "LOST" };
 
@@ -36,7 +36,7 @@ function App() {
   const fetchReports = useCallback(async (term = "") => {
     try {
       setLoading(true);
-      const { data } = await axios.get(`${API_BASE_URL}/api/reports`, { params: { search: term } });
+      const { data } = await api.get("/api/reports", { params: { search: term } });
       setReports(data.reports || []);
     } catch (error) {
       notify(error.response?.data?.message || "Unable to load reports. Check your server and database.", "error");
@@ -73,7 +73,7 @@ function App() {
     }
     try {
       setSaving(true);
-      const { data } = await axios.post(`${API_BASE_URL}/api/reports`, { ...form, type: form.type.toUpperCase() });
+      const { data } = await api.post("/api/reports", { ...form, type: form.type.toUpperCase() });
       notify(data.message || "Your report has been submitted.");
       setForm(emptyForm);
       setIsModalOpen(false);
@@ -90,7 +90,7 @@ function App() {
     if (!confirmed) return;
     try {
       setDeletingId(id);
-      const { data } = await axios.delete(`${API_BASE_URL}/api/reports/${id}`);
+      const { data } = await api.delete(`/api/reports/${id}`);
       notify(data.message || "Report removed.");
       setReports((current) => current.filter((item) => item._id !== id));
     } catch (error) {
